@@ -1,0 +1,38 @@
+name: monitor
+
+on:
+  schedule:
+    # Every 15 minutes. Raise the interval if a source starts rate-limiting us.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit updated state/seen.json
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - name: Poll housing sources
+        run: uv run bot-logement
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Persist seen state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f state/seen.json ]; then
+            git add state/seen.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: update seen listings"
+              git push
+            fi
+          fi

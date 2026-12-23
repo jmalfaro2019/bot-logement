@@ -1,0 +1,298 @@
+{
+  "results": {
+    "items": [
+      {
+        "code": 223,
+        "reference": "2",
+        "bedroomCount": 1,
+        "id": 2542,
+        "residence": {
+          "publicTransports": [
+            {
+              "distance": null,
+              "unitOfMeasure": null,
+              "description": "RER B Massy-Palaiseau",
+              "id": "9c7838ac-3cc4-11e8-89ed-005056940822",
+              "publicTransport": {
+                "name": "RER",
+                "id": "ba6d0c13-0cc4-11e8-89ed-005056940822"
+              }
+            },
+            {
+              "distance": null,
+              "unitOfMeasure": null,
+              "description": "Ligne 7 arrêt IUT Maison de l'ingénieur",
+              "id": "9c784757-3cc4-11e8-89ed-005056940822",
+              "publicTransport": {
+                "name": "Bus",
+                "id": "057fbe77-fa97-11e7-89ed-005056940822"
+              }
+            }
+          ],
+          "code": 54,
+          "uairne": "0912374L",
+          "address": "2 rue Sophie Germain 91400 Orsay",
+          "parkings": [
+            {
+              "parking": {
+                "name": "Parking privatif",
+                "id": "bd9a3ace-1b9e-11e8-89ed-005056940822"
+              },
+              "description": null,
+              "id": "9c79c61c-3cc4-11e8-89ed-005056940822"
+            }
+          ],
+          "description": "<p>R&eacute;sidence universitaire situ&eacute;e id&eacute;alement pr&egrave;s des &eacute;tablissements d&#39;enseignement sup&eacute;rieur de Paris-Saclay au sein de la zone g&eacute;ographique du plateau du Moulon.<br />\r\nCette r&eacute;sidence poss&egrave;de une salle de musique, des salles de travail, une laverie am&eacute;nag&eacute;e avec des canap&eacute;s et des tables ainsi que plusieurs jardins potagers partag&eacute;s.&nbsp;</p>\r\n\r\n<p><em>Cette r&eacute;sidence sera mobilis&eacute;e &agrave; titre exceptionnel pour la p&eacute;riode olympique du 1er juillet au 31 ao&ucirc;t. Durant cette p&eacute;riode, un relogement &agrave; proximit&eacute; vous sera propos&eacute; si vous souhaitez demeurer sur place. Davantage d&rsquo;informations sont consultable ici (<a href=\"https://www.lescrous.fr/2023/05/vous-etes-un-etudiant-dont-la-residence-doit-etre-mise-a-disposition-de-personnels-necessaires-a-lorganisation-des-jo2024-nous-vous-proposons-un-accompagnement-personnalise-et-vous-garanti/\">https://www.lescrous.fr/2023/05/vous-etes-un-etudiant-dont-la-residence-doit-etre-mise-a-disposition-de-personnels-necessaires-a-lorganisation-des-jo2024-nous-vous-proposons-un-accompagnement-personnalise-et-vous-garanti/</a>) et le Crous vous recontactera dans le courant du mois de novembre pour vous fournir toutes les indications souhait&eacute;es.</em></p>",
+          "location": {
+            "lon": 2.1724588871002,
+            "lat": 48.71138381958
+          },
+          "sharedTransports": [],
+          "id": "a6a5ebcf-336f-11e8-89ed-005056940822",
+          "entity": {
+            "name": "Versailles",
+            "id": 29
+          },
+          "medias": [
+            {
+              "src": "a6a5ebcf-336f-11e8-89ed-005056940822/5accbe26dfea7-crous-versailles-eileen-gray-exterieur.jpg"
+            },
+            {
+              "src": "a6a5ebcf-336f-11e8-89ed-005056940822/5accbe2879d77-crous-versailles-eileen-gray-exterieur3.jpg"
+            },
+            {
+              "src": "a6a5ebcf-336f-11e8-89ed-005056940822/5accbe29599d0-crous-versailles-eileen-gray-exterieur2.jpg"
+            }
+          ],
+          "label": "Saclay-Eileen Gray"
+        },
+        "bedCount": 1,
+        "adaptedPmr": false,
+        "roomCount": 1,
+        "area": {
+          "min": 18.15,
+          "max": 27.66
+        },
+        "label": "T1",
+        "indicators": [
+          {
+            "tool_id": 22,
+            "highDemand": false,
+            "lowStock": false
+          },
+          {
+            "tool_id": 48,
+            "highDemand": false,
+            "lowStock": false
+          }
+        ],
+        "equipments": [
+          {
+            "id": "d090e186-fa0e-11e7-89ed-005056940822",
+            "category": "Bâtiment",
+            "label": "WC"
+          },
+          {
+            "id": "d0910683-fa0e-11e7-89ed-005056940822",
+            "category": "Bâtiment",
+            "label": "Douche"
+          },
+          {
+            "id": "d0912861-fa0e-11e7-89ed-005056940822",
+            "category": "Bâtiment",
+            "label": "Evier + plaque"
+          },
+          {
+            "id": "d0914ae7-fa0e-11e7-89ed-005056940822",
+            "category": "Bâtiment",
+            "label": "Frigo"
+          },
+          {
+            "id": "d0916c95-fa0e-11e7-89ed-005056940822",
+            "category": "Bâtiment",
+            "label": "Micro-onde"
+          }
+        ],
+        "bookingData": {
+          "amount": 30000
+        },
+        "highDemand": false,
+        "lowStock": false,
+        "occupationModes": [
+          {
+            "type": "alone",
+            "rent": {
+              "min": 37286,
+              "max": 56905
+            }
+          }
+        ],
+        "available": true,
+        "beds": [
+          {
+            "count": 1,
+            "type": "simple"
+          }
+        ],
+        "inUnavailabilityPeriod": false,
+        "unavailabilityMessage": null,
+        "specialConditions": null,
+        "description": null,
+        "studyLevel": {
+          "min": null,
+          "max": null
+        },
+        "medias": [
+          {
+            "src": "2542/5accc2d089dcc-crous-versailles-eileen-gray-chambre.jpg",
+            "description": "Vue intérieure"
+          },
+          {
+            "src": "2542/5af2ab108f9f2-_MG_4784.jpg",
+            "description": "Salle de travail"
+          },
+          {
+            "src": "2542/5af2ab3ed9057-_MG_4791.jpg",
+            "description": "Laverie"
+          }
+        ]
+      },
+      {
+        "code": 282,
+        "reference": "11",
+        "bedroomCount": 4,
+        "id": 3006,
+        "residence": {
+          "publicTransports": [
+            {
+              "distance": 15,
+              "unitOfMeasure": "on_foot",
+              "description": "RER B station Orsay",
+              "id": "d7a10e2e-b336-47ba-afa4-8ed0b769cb33",
+              "publicTransport": {
+                "name": "RER",
+                "id": "ba6d0c13-0cc4-11e8-89ed-005056940822"
+              }
+            }
+          ],
+          "code": 63,
+          "uairne": "0912507F",
+          "address": "Bâtiment 470 Domaine de l’université de Paris Saclay Rue du château 91400 Orsay",
+          "parkings": [],
+          "description": "<p>Situ&eacute;e sur le Campus universitaire d&#39;Orsay, la r&eacute;sidence Georges Charpak est compos&eacute;e de deux ailes du b&acirc;timent 470 : l&#39;aile C et l&#39;aile D.</p>\r\n\r\n<p>Sur l&#39;aile C : la r&eacute;sidence est compos&eacute;e de T1</p>\r\n\r\n<p>Sur l&#39;aile D : La r&eacute;sidence pour la r&eacute;ussite &eacute;tudiante de l&#39;Institut Villebon -&nbsp;Georges Charpak&nbsp;propose quelques colocations et studios avec jouissance des espaces communs au m&ecirc;me titre que les &eacute;tudiants de l&#39;Institut.</p>",
+          "location": {
+            "lon": 2.167,
+            "lat": 48.702
+          },
+          "sharedTransports": [],
+          "id": "6f73f3ae-748b-4fb4-979e-8f258698852f",
+          "entity": {
+            "name": "Versailles",
+            "id": 29
+          },
+          "medias": [
+            {
+              "src": "6f73f3ae-748b-4fb4-979e-8f258698852f/66f57e635df79-colocation.JPG"
+            },
+            {
+              "src": "6f73f3ae-748b-4fb4-979e-8f258698852f/66f57e63690ba-lgt_indiv.JPG"
+            },
+            {
+              "src": "6f73f3ae-748b-4fb4-979e-8f258698852f/66f57e637a605-façade.jpg"
+            }
+          ],
+          "label": "Orsay-Georges Charpak"
+        },
+        "bedCount": 4,
+        "adaptedPmr": false,
+        "roomCount": 5,
+        "area": {
+          "min": 77.34,
+          "max": 78.86
+        },
+        "label": "T5 Colocation-4",
+        "indicators": [
+          {
+            "tool_id": 22,
+            "highDemand": false,
+            "lowStock": false
+          },
+          {
+            "tool_id": 48,
+            "highDemand": false,
+            "lowStock": false
+          }
+        ],
+        "equipments": [
+          {
+            "id": "d090b6e0-fa0e-11e7-89ed-005056940822",
+            "category": "Bâtiment",
+            "label": "Pièce à vivre"
+          },
+          {
+            "id": "d090e186-fa0e-11e7-89ed-005056940822",
+            "category": "Bâtiment",
+            "label": "WC"
+          },
+          {
+            "id": "d0910683-fa0e-11e7-89ed-005056940822",
+            "category": "Bâtiment",
+            "label": "Douche"
+          },
+          {
+            "id": "d0912861-fa0e-11e7-89ed-005056940822",
+            "category": "Bâtiment",
+            "label": "Evier + plaque"
+          },
+          {
+            "id": "d0914ae7-fa0e-11e7-89ed-005056940822",
+            "category": "Bâtiment",
+            "label": "Frigo"
+          },
+          {
+            "id": "d0916c95-fa0e-11e7-89ed-005056940822",
+            "category": "Bâtiment",
+            "label": "Micro-onde"
+          }
+        ],
+        "bookingData": {
+          "amount": 7000
+        },
+        "highDemand": false,
+        "lowStock": false,
+        "occupationModes": [
+          {
+            "type": "house_sharing",
+            "rent": {
+              "min": 36662,
+              "max": 36662
+            }
+          },
+          {
+            "type": "alone",
+            "rent": {
+              "min": 36662,
+              "max": 36662
+            }
+          }
+        ],
+        "available": true,
+        "beds": [
+          {
+            "count": 4,
+            "type": "simple"
+          }
+        ],
+        "inUnavailabilityPeriod": false,
+        "unavailabilityMessage": null,
+        "specialConditions": null,
+        "description": null,
+        "studyLevel": {
+          "min": null,
+          "max": null
+        },
+        "medias": []
+      }
+    ]
+  }
+}

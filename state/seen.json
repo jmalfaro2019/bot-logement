@@ -1,0 +1,734 @@
+{
+  "listings": {
+    "arpej:berthelot-residence-chercheurs-meudon": {
+      "available": false,
+      "units": 1,
+      "alerted": false
+    },
+    "arpej:campuseo-partie-pour-etudiants-residence-etudiante-velizy-villacoublay": {
+      "available": false,
+      "units": 1,
+      "alerted": false
+    },
+    "arpej:campuseo-residence-jeunes-actifs-velizy-villacoublay": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "arpej:millenium-residence-etudiante-velizy-villacoublay": {
+      "available": false,
+      "units": 1,
+      "alerted": false
+    },
+    "arpej:millenium-residence-jeunes-actifs-velizy-villacoublay": {
+      "available": false,
+      "units": 1,
+      "alerted": false
+    },
+    "arpej:victor-guerreau-residence-etudiante-velizy-villacoublay": {
+      "available": false,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:11053": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:11453": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:11514": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:11603": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:12385": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:12895": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:13844": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:14098": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:14117": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:14703": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:14860": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:15588": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:16689": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:16760": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:16777": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:1736": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:17435": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:17838": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:18323": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:19365": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:1942": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:20630": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:21064": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:21471": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:21612": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:21616": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:22707": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:23132": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:23319": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:23845": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:24011": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:24888": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:24937": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:25125": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:25139": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:25279": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:25706": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:26002": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:26391": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:26687": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:26781": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:27075": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:27506": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:27783": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:27888": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:27926": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:28517": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:28599": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:28634": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:28971": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:28989": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:29018": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:29095": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:30152": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:30565": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:30617": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:30985": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:31119": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:31885": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:31914": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:32113": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:32364": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:32529": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:32728": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:32744": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:32792": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:33063": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:33475": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:33485": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:3361": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:33773": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:34339": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:35300": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:35517": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:35759": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:36585": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:36642": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:36647": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:36789": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:37553": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:37712": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:37781": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:37782": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:3790": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:38011": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:38122": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:38358": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:38764": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:38843": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:39052": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:39628": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:39692": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:40159": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:40163": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:40428": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:40495": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:40610": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:41005": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:41092": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:41399": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:41505": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:41657": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:41755": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:41906": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:42272": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:42554": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:44046": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:44361": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:44734": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:44796": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:44853": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:46294": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:46947": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:4698": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:46990": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:47398": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:47556": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:47562": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:48048": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:48483": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:48590": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:49602": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:4961": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:50057": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:50400": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:50459": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:50571": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:50904": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:50937": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:51500": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:51665": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:51676": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:51701": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:8839": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:894": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:9347": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "cohebergement:9544": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "crous:3006": {
+      "available": true,
+      "units": 1,
+      "alerted": true
+    },
+    "mle:3955-t1": {
+      "available": true,
+      "units": 4,
+      "alerted": true
+    },
+    "mle:4338-t1": {
+      "available": true,
+      "units": 2,
+      "alerted": true
+    }
+  }
+}

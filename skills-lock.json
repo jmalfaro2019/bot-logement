@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "playwright-automation-fill-in-form": {
+      "commit": "02cc33ee345032071f14512edb351a7eacc17b1a",
+      "computedHash": "2b4f1589e9188bdc2e7ea96d15bd78ae39d3ada8f7e3f8dd67a4e6a40b26d378",
+      "skillPath": "skills/playwright-automation-fill-in-form/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "scrapling-official": {
+      "commit": "47eb841fe5c8873d629f9dc5b5a09dddedc0f259",
+      "computedHash": "4371487cb68d9aab50a0ecdc3243deffc2e50ab5e24f8b5258af05b117252c85",
+      "skillPath": "agent-skill/Scrapling-Skill/SKILL.md",
+      "source": "D4Vinci/Scrapling",
+      "sourceType": "github"
+    },
+    "uv": {
+      "commit": "5909ea5a409ca1c5cd089c5129fcd0c3467cf67f",
+      "computedHash": "dc731173401706ae12ce2e71d1b4b088149af9f0c5b7023301e11f0a16474380",
+      "skillPath": "plugins/astral/skills/uv/SKILL.md",
+      "source": "astral-sh/agent-plugins",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
