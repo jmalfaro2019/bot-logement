@@ -601,7 +601,7 @@
       "alerted": false
     },
     "cohebergement:46990": {
-      "available": true,
+      "available": false,
       "units": 1,
       "alerted": false
     },
@@ -691,6 +691,11 @@
       "alerted": true
     },
     "cohebergement:51701": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
+    "cohebergement:622": {
       "available": true,
       "units": 1,
       "alerted": false
