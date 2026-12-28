@@ -731,9 +731,9 @@
       "alerted": true
     },
     "mle:4338-t1": {
-      "available": true,
+      "available": false,
       "units": 2,
-      "alerted": true
+      "alerted": false
     }
   }
 }
