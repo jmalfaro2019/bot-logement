@@ -24,57 +24,62 @@ Vélizy) can submit his dossier immediately.
 - Hosting: free 24/7 GitHub Actions cron. The bot must not depend on the
   owner's PC being on.
 - Alerts via Telegram Bot API (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`).
-- No login/credentials in Phase 1: everything uses public pages/APIs. The
-  owner has a MesServicesÉtudiant account; credentials must never be pasted
-  in chat or committed. If authenticated CROUS/Lokaviz is ever added, use a
-  reused session cookie + GitHub Secrets on a private repo, never automated
-  password login against the State SSO.
+- Credentials: never pasted in chat or committed; never automate password
+  login against the State SSO. Authenticated CROUS search uses an optional
+  reused session cookie in GitHub secret `CROUS_SESSION_COOKIE` (owner renews
+  it manually). Lokaviz remains manual. GitHub secrets are not exposed on
+  public repos, so the repo can stay public unless the owner decides otherwise.
 
 ## Current state (verified 2026-12-30)
 
-Phase 1 works end to end with 4 active public sources (CROUS, ARPEJ, MLE,
-Cohebergement) and 34 offline tests. `state/seen.json` was seeded on
-2026-12-23 (146 listings, 55 alerted/available). `LocserviceSource` is
-implemented and tested but NOT registered in `build_sources`: the site timed
-out on 2026-12-23 and could not be seeded; register it only after a successful
-`--seed`, otherwise its first fetch alerts all ~47 ads at once.
-`uv run bot-logement --dry-run` fetches real listings.
+Phase 1 works end to end with 4 active sources (CROUS, ARPEJ, MLE,
+Cohebergement) and 40 offline tests. CROUS accepts optional
+`CROUS_SESSION_COOKIE`: it sends the cookie on every request, checks
+`/api/health` (`isUserLoggedIn`) before searching, and fails closed (state
+untouched) if the session expired. `.github/workflows/crous-session.yml` checks
+the cookie daily and sends a Telegram alert + exits 1 when expired. The owner
+still needs to add the `CROUS_SESSION_COOKIE` secret.
+`state/seen.json` was seeded on 2026-12-23 (146 listings, 55 alerted/available).
+`LocserviceSource` is implemented and tested but NOT registered in
+`build_sources`: the site timed out on 2026-12-23 and could not be seeded;
+register it only after a successful `--seed`, otherwise its first fetch alerts
+all ~47 ads at once. `uv run bot-logement --dry-run` fetches real listings.
 
 Live deployment: PUBLIC repo https://github.com/jmalfaro2019/bot-logement
 (branch `main`), GitHub Actions secrets `TELEGRAM_BOT_TOKEN` and
-`TELEGRAM_CHAT_ID` are set, `monitor.yml` cron every 15 min is active
-(workflow_dispatch verified green on 2026-12-23, 0 alerts), `ci.yml` green.
-Telegram bot: @Velizy_housing_bot. Owner's `.env` lives only locally (ignored).
+`TELEGRAM_CHAT_ID` are set, `CROUS_SESSION_COOKIE` is pending owner setup;
+`monitor.yml` cron every 15 min includes the CROUS cookie;
+`crous-session.yml` is daily. Telegram bot: @Velizy_housing_bot. Owner's `.env`
+lives only locally (ignored).
 
 ## Private housing-dossier workspace (outside this repo)
 
 The owner's application files live at
-`C:\Users\alfar\Documents\Personal\Logement\` (sibling of this repo, NOT in
-git). Read `datos_personales.md` there for identity/contact, school,
-internship dates (9 Feb 2027 -> 1 Sep 2027), Visale status and per-dossier
-state instead of asking again.
+`C:\Documentos\Personal\Logement\` on the current machine (sibling of this
+repo, NOT in git). Read `datos_personales.md` there for identity/contact,
+school, internship dates (9 Feb 2027 -> 1 Sep 2027), Visale status and
+per-dossier state instead of asking again.
 
 ```
 Logement/
 ├── datos_personales.md        # private owner data + dossier status/index
+├── seguimiento_residencia.md  # private checklist, status table and application log
+├── Kit_candidatura/           # reusable kit: 6 master PDFs + per-residence checklists
 ├── _tools/fill_irp.py         # PyMuPDF script that regenerates the filled IRP PDF
 └── Les aviateurs/
     ├── formulaire_logement_etudiant_IRP.pdf      # original blank form
     ├── formulaire_les_aviateurs_relleno.pdf      # filled copy (phone/email, Visale)
-    └── documentos_a_enviar/                      # docs ready to upload (LEEME.md = checklist)
+    └── documentos_a_enviar/                      # sent dossier copy (LEEME.md = checklist)
 ```
 
-- Les Aviateurs (HLM-IRP) dossier: most pieces are already in
-  `documentos_a_enviar/` (titre de séjour + visa certifié, certificat de
-  scolarité, convention de stage Dassault Systèmes, attestation de droits
-  sécurité sociale, filled form). **Still missing: attestation Visale PDF**
-  (`05_attestation_visale.pdf`). Boursier = NON. Submit via
-  https://bluefiles.com/hlmirp/logement-etudiant or post to SA HLM IRP, 46 rue
-  du CDT Louis Bouchet, 92360 Meudon-la-Forêt, in ONE send; contact
-  01 46 30 08 10 / m.pasqualini@hlm-irp.fr / societe@hlm-irp.fr (owner is in
-  Colombia: prefer email/WhatsApp over phone).
+- Les Aviateurs (HLM-IRP) dossier was sent via Bluefiles on 2026-12-30 (with
+  Visale and `Impôts 2025.pdf`); a follow-up email went the same day asking to
+  confirm receipt and whether Visale is enough. Audit passed; form dates
+  09/02–01/09/2027 are intentional vs convention 15/02–13/08/2027.
+  `VisaCertifie-….pdf` was an exact duplicate of `Visale.pdf`, not a visa; the
+  kit keeps a single copy. Boursier = NON.
 - Regenerate filled PDF after data changes:
-  `uv run --with pymupdf python "C:\Users\alfar\Documents\Personal\Logement\_tools\fill_irp.py"`.
+  `uv run --with pymupdf python "C:\Documentos\Personal\Logement\_tools\fill_irp.py"`.
 - **This repo is PUBLIC**: never copy the owner's name, address, phone, email,
   ID/visa numbers, Visale attestation or any dossier file into the repo,
   commit messages or public output. Keep personal data only in `Logement/`
@@ -109,7 +114,8 @@ check fails on skill docs.
   in `sources/__init__.py`. Parsing is pure functions (`parse_*`) tested
   offline; adapters accept `transport: httpx.BaseTransport | None` for
   `httpx.MockTransport` tests.
-  - `crous.py` — CROUS public search API (see Source quirks).
+  - `crous.py` — CROUS search API (public, optional `CROUS_SESSION_COOKIE`;
+    `check_crous_session()` verifies `/api/health`; see Source quirks).
   - `arpej.py` — `https://www.arpej.fr/fr/nos-residences`, cities
     Vélizy-Villacoublay + Meudon only.
   - `mle.py` — Mon Logement Étudiant city page for `velizy-villacoublay`
@@ -137,10 +143,12 @@ check fails on skill docs.
   `ConsoleNotifier` (dry run), `NullNotifier` (seed).
 - `src/bot_logement/__main__.py` — entrypoint `bot-logement`; one poll per
   invocation. Flags are mutually exclusive: `--dry-run` (console, no state),
-  `--seed` (no-op notifier, writes state, no Telegram secrets needed), default
+  `--seed` (no-op notifier, writes state, no Telegram secrets needed),
+  `--check-crous-session` (verifies `CROUS_SESSION_COOKIE`, alerts Telegram
+  and exits 1 if expired; exits 0 with a warning if not configured), default
   real run exits 2 if Telegram secrets are missing.
 - `config.py` — env-driven `Settings` (`BUDGET_MAX_EUR`, `STATE_FILE`,
-  `CROUS_TOOL_ID`).
+  `CROUS_TOOL_ID`, `CROUS_SESSION_COOKIE`). Never log the cookie.
 
 ## Source quirks (verified live; re-verify if a source breaks)
 
@@ -153,6 +161,13 @@ check fails on skill docs.
   detail page (`Loyer : ... de X à Y €`, range has one € at the end → parse
   all numbers and take min). Only available items get a detail-page lookup
   (cap 15 per run). Search redacted without login may hide part of the offer.
+  On 2026-12-30: `/api/global/context` reports tool 48 with `isDseRequired:
+  false`, `mechanism: "flow"`, end `2027-08-31`; `/api/health` returns
+  `isUserLoggedIn`; `GET /tools/48/cart` is 401 without login. There was 1
+  available item ≤ 620 EUR in the whole Versailles-academy bbox (Orsay
+  colocation). If `CROUS_SESSION_COOKIE` is set, send it as the `Cookie`
+  header on every request and raise `CrousSessionExpiredError` when
+  `/api/health` says `isUserLoggedIn: false`. Never log it or commit it.
 - **Mon Logement Étudiant**: robots.txt disallows `/api/*` and allows HTML.
   Parse only the public city HTML page; residence objects live in
   `self.__next_f.push([1,"..."])` RSC chunks. Keep `citySlug ==
@@ -184,7 +199,10 @@ check fails on skill docs.
 - Under pytest, `logging.basicConfig` in `main()` is a no-op because pytest
   configures logging itself. Assert log output with `caplog`, not `capsys`.
 - `tests/test_monitor.py` monkeypatches `cli.build_sources` in CLI tests so
-  `--seed`/`--dry-run` never hit the real network.
+  `--seed`/`--dry-run` never hit the real network; session-check CLI tests
+  monkeypatch `cli.check_crous_session` and `cli.TelegramNotifier`. CROUS
+  cookie tests assert the `Cookie` header is sent and that an expired session
+  raises before any search request.
 
 ## Operational constraints (non-negotiable)
 
@@ -195,13 +213,19 @@ check fails on skill docs.
 - Scraping: poll gently (cron is every 15 min in `.github/workflows/monitor.yml`),
   prefer JSON/public pages, do not add stealth/bot-bypass or paid scraping
   services. Losing an account loses the lead.
-- `monitor.yml` uses repo secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`
-  (already configured), has `contents: write`, and commits `state/seen.json`
-  back after each run. GitHub scheduled cron can be delayed during peak times.
-- Owner to-dos outside code: upload the Visale attestation PDF into the Les
-  Aviateurs folder and submit the HLM-IRP dossier; MesServices DSE with
-  "je demande un logement"; create manual alerts on Mon Logement Étudiant and
-  Lokaviz.
+- `monitor.yml` uses repo secrets `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` and
+  optional `CROUS_SESSION_COOKIE`, has `contents: write`, and commits
+  `state/seen.json` back after each run. `crous-session.yml` runs daily with
+  `contents: read` and no state commit. GitHub scheduled cron can be delayed
+  during peak times. Keeping the repo public is fine for secrets; if made
+  private on a free account, 15-min cron can exceed the ~2,000 monthly Actions
+  minutes, so reduce frequency or stay public.
+- Owner to-dos outside code: add `CROUS_SESSION_COOKIE` GitHub secret and run
+  `crous-session` workflow once; DSE is blocked (not eligible for bourse sur
+  critères sociaux), so use `trouverunlogement.lescrous.fr` without DSE
+  (fil de l'eau) and ask CROUS Versailles about `hébergement temporaire` for
+  the stage; create manual alerts on Mon Logement Étudiant and Lokaviz (Lokaviz
+  was intermittently showing maintenance/closed on 2026-12-30).
 
 ## Installed skills (project scope: `.agents/skills/`, lockfile `skills-lock.json`)
 

@@ -4,10 +4,13 @@ import json
 from pathlib import Path
 
 import httpx
+import pytest
 
 from bot_logement.models import HousingType
 from bot_logement.sources.crous import (
+    CrousSessionExpiredError,
     CrousSource,
+    check_crous_session,
     detect_tool_id,
     parse_city,
     parse_rent,
@@ -102,3 +105,69 @@ def test_explicit_tool_id_skips_homepage_lookup() -> None:
     source = CrousSource(tool_id=47, transport=httpx.MockTransport(handler))
     assert source.fetch() == []
     assert paths == ["/api/fr/search/47"]
+
+
+def test_authenticated_fetch_checks_health_and_sends_cookie_everywhere() -> None:
+    items = load_json("crous_search.json")["results"]["items"]
+    detail = load_text("crous_accommodation.html")
+    requests: list[tuple[str, str, str | None]] = []
+    cookie = "PHPSESSID=test-session"
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append((request.method, request.url.path, request.headers.get("cookie")))
+        if request.url.path == "/api/health":
+            return httpx.Response(200, json={"isUserLoggedIn": True})
+        if request.url.path == "/api/fr/search/48":
+            return httpx.Response(200, json={"results": {"items": items, "total": {"value": 2}}})
+        if request.url.path.endswith("/accommodations/2542") or request.url.path.endswith(
+            "/accommodations/3006"
+        ):
+            return httpx.Response(200, text=detail)
+        return httpx.Response(404)
+
+    source = CrousSource(tool_id=48, cookie=cookie, transport=httpx.MockTransport(handler))
+    listings = source.fetch()
+
+    assert len(listings) == 2
+    assert requests[0] == ("GET", "/api/health", cookie)
+    assert ("POST", "/api/fr/search/48", cookie) in requests
+    assert all(seen_cookie == cookie for _, _, seen_cookie in requests)
+
+
+def test_authenticated_fetch_fails_closed_when_session_expired() -> None:
+    paths: list[str] = []
+    cookie = "PHPSESSID=expired"
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        paths.append(request.url.path)
+        if request.url.path == "/api/health":
+            return httpx.Response(200, json={"isUserLoggedIn": False})
+        return httpx.Response(500)
+
+    source = CrousSource(tool_id=48, cookie=cookie, transport=httpx.MockTransport(handler))
+
+    with pytest.raises(CrousSessionExpiredError):
+        source.fetch()
+    assert paths == ["/api/health"]
+
+
+def test_check_crous_session_reports_login_state() -> None:
+    requests: list[tuple[str, str | None]] = []
+
+    def logged_in_handler(request: httpx.Request) -> httpx.Response:
+        requests.append((request.url.path, request.headers.get("cookie")))
+        return httpx.Response(200, json={"isUserLoggedIn": True})
+
+    assert (
+        check_crous_session("PHPSESSID=test", transport=httpx.MockTransport(logged_in_handler))
+        is True
+    )
+    assert requests == [("/api/health", "PHPSESSID=test")]
+
+    def logged_out_handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"isUserLoggedIn": False})
+
+    assert (
+        check_crous_session("PHPSESSID=expired", transport=httpx.MockTransport(logged_out_handler))
+        is False
+    )

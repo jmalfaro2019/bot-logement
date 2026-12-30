@@ -1,11 +1,14 @@
-"""CROUS "Trouver un logement" adapter (public, unauthenticated search API).
+"""CROUS "Trouver un logement" adapter (public search API, optional session cookie).
 
-Verified live on 2026-12-14/15:
+Verified live on 2026-12-14/15 and re-checked 2026-12-30:
 - POST {BASE_URL}/api/fr/search/{tool_id} with a bounding box; campaign 2026-27
   is tool_id 48 (resolved from the homepage unless CROUS_TOOL_ID is set).
 - `price.max` is in cents; `bookingData.amount` is the deposit, NOT the rent.
 - The rent lives on the accommodation detail page (e.g. "Loyer : Individuel :
   de 372,86 a 569,05 EUR"), so it is fetched for available items only.
+- When `CROUS_SESSION_COOKIE` is set, the cookie is sent on every request and
+  `GET /api/health` must report `isUserLoggedIn: true`; otherwise the source
+  fails closed (state untouched) instead of silently using the public view.
 """
 
 from __future__ import annotations
@@ -32,6 +35,40 @@ PAGE_SIZE = 50
 MAX_PAGES = 10
 MAX_RENT_LOOKUPS = 15
 _CITY_RE = re.compile(r"\b\d{5}\s+(.+?)\s*$")
+
+
+class CrousSessionExpiredError(RuntimeError):
+    """Raised when CROUS_SESSION_COOKIE is configured but no longer logged in."""
+
+
+def _headers(cookie: str | None) -> dict[str, str]:
+    headers = {"User-Agent": USER_AGENT, "Accept-Language": "fr-FR,fr;q=0.9"}
+    if cookie:
+        headers["Cookie"] = cookie
+    return headers
+
+
+def _is_logged_in(client: httpx.Client) -> bool:
+    response = client.get(f"{BASE_URL}/api/health")
+    response.raise_for_status()
+    payload = response.json()
+    return isinstance(payload, dict) and payload.get("isUserLoggedIn") is True
+
+
+def check_crous_session(
+    cookie: str,
+    *,
+    timeout: float = 20.0,
+    transport: httpx.BaseTransport | None = None,
+) -> bool:
+    """Return True when the configured CROUS session cookie is still logged in."""
+    with httpx.Client(
+        headers=_headers(cookie),
+        timeout=timeout,
+        follow_redirects=True,
+        transport=transport,
+    ) as client:
+        return _is_logged_in(client)
 
 
 def detect_tool_id(html: str) -> int | None:
@@ -104,21 +141,28 @@ class CrousSource:
         *,
         tool_id: int | None = None,
         location: tuple[dict[str, float], ...] = DEFAULT_LOCATION,
+        cookie: str | None = None,
         timeout: float = 20.0,
         transport: httpx.BaseTransport | None = None,
     ) -> None:
         self._tool_id = tool_id
         self._location = list(location)
+        self._cookie = cookie
         self._timeout = timeout
         self._transport = transport
 
     def fetch(self) -> list[Listing]:
         with httpx.Client(
-            headers={"User-Agent": USER_AGENT, "Accept-Language": "fr-FR,fr;q=0.9"},
+            headers=_headers(self._cookie),
             timeout=self._timeout,
             follow_redirects=True,
             transport=self._transport,
         ) as client:
+            if self._cookie and not _is_logged_in(client):
+                raise CrousSessionExpiredError(
+                    "CROUS_SESSION_COOKIE is set but the session is not logged in; "
+                    "renew the GitHub secret"
+                )
             tool_id = self._resolve_tool_id(client)
             items = self._search(client, tool_id)
             listings: list[Listing] = []

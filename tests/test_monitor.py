@@ -279,6 +279,39 @@ def test_missing_telegram_secrets_exits_with_error(monkeypatch, capsys) -> None:
     assert "TELEGRAM_BOT_TOKEN" in capsys.readouterr().err
 
 
+def test_check_crous_session_skips_when_cookie_not_configured(monkeypatch, caplog) -> None:
+    monkeypatch.delenv("CROUS_SESSION_COOKIE", raising=False)
+
+    with caplog.at_level("WARNING", logger="bot_logement"):
+        assert cli.main(["--check-crous-session"]) == 0
+    assert "CROUS_SESSION_COOKIE" in caplog.text
+
+
+def test_check_crous_session_valid_cookie_exits_zero(monkeypatch, caplog) -> None:
+    monkeypatch.setenv("CROUS_SESSION_COOKIE", "PHPSESSID=test")
+    seen: list[str] = []
+    monkeypatch.setattr(cli, "check_crous_session", lambda cookie: seen.append(cookie) or True)
+
+    with caplog.at_level("INFO", logger="bot_logement"):
+        assert cli.main(["--check-crous-session"]) == 0
+    assert seen == ["PHPSESSID=test"]
+    assert "CROUS session is active." in caplog.text
+
+
+def test_check_crous_session_expired_alerts_telegram_and_fails(monkeypatch) -> None:
+    monkeypatch.setenv("CROUS_SESSION_COOKIE", "PHPSESSID=expired")
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "test-token")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "test-chat")
+    notifier = FakeNotifier()
+    monkeypatch.setattr(cli, "check_crous_session", lambda cookie: False)
+    monkeypatch.setattr(cli, "TelegramNotifier", lambda token, chat_id: notifier)
+
+    assert cli.main(["--check-crous-session"]) == 1
+    assert len(notifier.messages) == 1
+    assert "CROUS_SESSION_COOKIE" in notifier.messages[0]
+    assert "test-token" not in notifier.messages[0]
+
+
 def test_format_alert_contains_key_fields() -> None:
     text = format_alert(make_listing())
 

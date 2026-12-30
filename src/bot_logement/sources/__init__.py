@@ -19,7 +19,7 @@ def build_sources(settings: Settings) -> list[Source]:
     the first fetch that reaches it would alert every current ad at once.
     """
     return [
-        CrousSource(tool_id=settings.crous_tool_id),
+        CrousSource(tool_id=settings.crous_tool_id, cookie=settings.crous_session_cookie),
         ArpejSource(),
         MleSource(),
         CohebergementSource(),

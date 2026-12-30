@@ -25,6 +25,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CROUS_SESSION_COOKIE: ${{ secrets.CROUS_SESSION_COOKIE }}
       - name: Persist seen state
         run: |
           git config user.name "github-actions[bot]"

@@ -15,7 +15,33 @@ from bot_logement.notifier import (
     TelegramNotifier,
 )
 from bot_logement.sources import build_sources
+from bot_logement.sources.crous import check_crous_session
 from bot_logement.store import SeenStore
+
+
+def _check_crous_session(settings: Settings) -> int:
+    logger = logging.getLogger("bot_logement")
+    if not settings.crous_session_cookie:
+        logger.warning("CROUS_SESSION_COOKIE is not configured; skipping session check.")
+        return 0
+    try:
+        active = check_crous_session(settings.crous_session_cookie)
+    except Exception:
+        logger.exception("Could not verify the CROUS session cookie")
+        return 1
+    if active:
+        logger.info("CROUS session is active.")
+        return 0
+    logger.error("CROUS session is expired; renew CROUS_SESSION_COOKIE.")
+    if settings.telegram_bot_token and settings.telegram_chat_id:
+        try:
+            TelegramNotifier(settings.telegram_bot_token, settings.telegram_chat_id).send(
+                "Sesión CROUS caducada: renueva la cookie CROUS_SESSION_COOKIE en "
+                "GitHub Secrets. La búsqueda CROUS autenticada está pausada."
+            )
+        except Exception:
+            logger.exception("Could not send the Telegram session-expired alert")
+    return 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -37,11 +63,21 @@ def main(argv: list[str] | None = None) -> int:
             "or needing Telegram credentials. Use once before enabling real alerts."
         ),
     )
+    mode.add_argument(
+        "--check-crous-session",
+        action="store_true",
+        help=(
+            "Check that CROUS_SESSION_COOKIE is still logged in; alert on Telegram "
+            "and exit 1 when it has expired."
+        ),
+    )
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     logger = logging.getLogger("bot_logement")
     settings = Settings.from_env()
+    if args.check_crous_session:
+        return _check_crous_session(settings)
 
     notifier: Notifier
     store: SeenStore
