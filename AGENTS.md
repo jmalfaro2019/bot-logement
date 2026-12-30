@@ -30,7 +30,7 @@ Vélizy) can submit his dossier immediately.
   reused session cookie + GitHub Secrets on a private repo, never automated
   password login against the State SSO.
 
-## Current state (verified live 2026-12-23)
+## Current state (verified 2026-12-30)
 
 Phase 1 works end to end with 4 active public sources (CROUS, ARPEJ, MLE,
 Cohebergement) and 34 offline tests. `state/seen.json` was seeded on
@@ -38,8 +38,47 @@ Cohebergement) and 34 offline tests. `state/seen.json` was seeded on
 implemented and tested but NOT registered in `build_sources`: the site timed
 out on 2026-12-23 and could not be seeded; register it only after a successful
 `--seed`, otherwise its first fetch alerts all ~47 ads at once.
-`uv run bot-logement --dry-run` fetches real listings. The repo is
-git-initialised but has no remote.
+`uv run bot-logement --dry-run` fetches real listings.
+
+Live deployment: PUBLIC repo https://github.com/jmalfaro2019/bot-logement
+(branch `main`), GitHub Actions secrets `TELEGRAM_BOT_TOKEN` and
+`TELEGRAM_CHAT_ID` are set, `monitor.yml` cron every 15 min is active
+(workflow_dispatch verified green on 2026-12-23, 0 alerts), `ci.yml` green.
+Telegram bot: @Velizy_housing_bot. Owner's `.env` lives only locally (ignored).
+
+## Private housing-dossier workspace (outside this repo)
+
+The owner's application files live at
+`C:\Users\alfar\Documents\Personal\Logement\` (sibling of this repo, NOT in
+git). Read `datos_personales.md` there for identity/contact, school,
+internship dates (9 Feb 2027 -> 1 Sep 2027), Visale status and per-dossier
+state instead of asking again.
+
+```
+Logement/
+├── datos_personales.md        # private owner data + dossier status/index
+├── _tools/fill_irp.py         # PyMuPDF script that regenerates the filled IRP PDF
+└── Les aviateurs/
+    ├── formulaire_logement_etudiant_IRP.pdf      # original blank form
+    ├── formulaire_les_aviateurs_relleno.pdf      # filled copy (phone/email, Visale)
+    └── documentos_a_enviar/                      # docs ready to upload (LEEME.md = checklist)
+```
+
+- Les Aviateurs (HLM-IRP) dossier: most pieces are already in
+  `documentos_a_enviar/` (titre de séjour + visa certifié, certificat de
+  scolarité, convention de stage Dassault Systèmes, attestation de droits
+  sécurité sociale, filled form). **Still missing: attestation Visale PDF**
+  (`05_attestation_visale.pdf`). Boursier = NON. Submit via
+  https://bluefiles.com/hlmirp/logement-etudiant or post to SA HLM IRP, 46 rue
+  du CDT Louis Bouchet, 92360 Meudon-la-Forêt, in ONE send; contact
+  01 46 30 08 10 / m.pasqualini@hlm-irp.fr / societe@hlm-irp.fr (owner is in
+  Colombia: prefer email/WhatsApp over phone).
+- Regenerate filled PDF after data changes:
+  `uv run --with pymupdf python "C:\Users\alfar\Documents\Personal\Logement\_tools\fill_irp.py"`.
+- **This repo is PUBLIC**: never copy the owner's name, address, phone, email,
+  ID/visa numbers, Visale attestation or any dossier file into the repo,
+  commit messages or public output. Keep personal data only in `Logement/`
+  (private, outside git).
 
 ## Commands
 
@@ -150,17 +189,19 @@ check fails on skill docs.
 ## Operational constraints (non-negotiable)
 
 - The dossier holds sensitive data (ID, RIB, convention de stage, garant
-  documents). Never commit it; env vars or gitignored files only. The repo
-  may be public (free Actions).
+  documents). Never commit it; env vars or gitignored files only. The repo is
+  public (free Actions): keep all dossier files in the private `Logement/`
+  workspace outside git.
 - Scraping: poll gently (cron is every 15 min in `.github/workflows/monitor.yml`),
   prefer JSON/public pages, do not add stealth/bot-bypass or paid scraping
   services. Losing an account loses the lead.
-- `monitor.yml` needs repo secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`,
-  has `contents: write`, and commits `state/seen.json` back after each run.
-  GitHub scheduled cron can be delayed during peak times.
-- Owner to-dos outside code: Visale guarantee (free, <24h), MesServices
-  DSE with "je demande un logement", call HLM-IRP for Les Aviateurs spots,
-  create manual alerts on Mon Logement Étudiant and Lokaviz.
+- `monitor.yml` uses repo secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`
+  (already configured), has `contents: write`, and commits `state/seen.json`
+  back after each run. GitHub scheduled cron can be delayed during peak times.
+- Owner to-dos outside code: upload the Visale attestation PDF into the Les
+  Aviateurs folder and submit the HLM-IRP dossier; MesServices DSE with
+  "je demande un logement"; create manual alerts on Mon Logement Étudiant and
+  Lokaviz.
 
 ## Installed skills (project scope: `.agents/skills/`, lockfile `skills-lock.json`)
 
