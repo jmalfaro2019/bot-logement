@@ -705,6 +705,11 @@
       "units": 1,
       "alerted": false
     },
+    "cohebergement:51735": {
+      "available": true,
+      "units": 1,
+      "alerted": false
+    },
     "cohebergement:622": {
       "available": true,
       "units": 1,
@@ -726,9 +731,9 @@
       "alerted": true
     },
     "cohebergement:9544": {
-      "available": true,
+      "available": false,
       "units": 1,
-      "alerted": true
+      "alerted": false
     },
     "crous:3006": {
       "available": true,
