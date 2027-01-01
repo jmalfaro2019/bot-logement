@@ -11,9 +11,9 @@
       "alerted": false
     },
     "arpej:campuseo-residence-jeunes-actifs-velizy-villacoublay": {
-      "available": true,
+      "available": false,
       "units": 1,
-      "alerted": true
+      "alerted": false
     },
     "arpej:millenium-residence-etudiante-velizy-villacoublay": {
       "available": false,
